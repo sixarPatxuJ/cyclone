@@ -1,9 +1,9 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-if SHIELD_Pelte
+if SHIELD_CYCLONE
 
 config ZMK_KEYBOARD_NAME
-    default "Pelte"
+    default "Cyclone"
 
 endif

@@ -14,7 +14,7 @@
         M_Undo: M_Undo {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LCTRL &kp Z>;
+            bindings = <&macro_tap &kp LC(Z)>;
 
             label = "M_UNDO";
         };
@@ -22,7 +22,7 @@
         M_Cut: M_Cut {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LCTRL &kp Z>;
+            bindings = <&macro_tap &kp LC(X)>;
 
             label = "M_CUT";
         };
@@ -30,7 +30,7 @@
         M_Copy: M_Copy {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LCTRL &kp C>;
+            bindings = <&macro_tap &kp LC(C)>;
 
             label = "M_COPY";
         };
@@ -38,7 +38,7 @@
         M_Paste: M_Paste {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_tap>, <&kp LCTRL &kp C>;
+            bindings = <&macro_tap &kp LC(V)>;
 
             label = "M_PASTE";
         };
@@ -52,13 +52,13 @@
             // |   Q   |  W  |  E  |  R  |  T  |  Y  |  U  |  I  |    O    |  P   |
             // |   A   |  S  |  D  |  F  |  G  |  H  |  J  |  K  |    L    |  ;   |
             // |Lsft/Z |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |    .    |Rsft//|
-            // |Spc/Ent| Win | Alt | Shift | Ctrl | Tab | FN | Alt/0 | Layer2 | BSPC/Del |
+            //         |Spc/Ent| Win | Alt | Shift | Ctrl | Tab | FN | Alt/0 | Layer2 |
 
             bindings = <
   &mt ESC Q        &mt PG_UP W  &mt UP E     &mt PG_DN R  &mt LC(PLUS) T     &mt EQUAL Y     &mt N7 U    &mt N8 I      &mt N9 O    &mt PRINTSCREEN P
   &mt LA(TAB) A    &mt LEFT S   &mt DOWN D   &mt RIGHT F  &mt LC(MINUS) G    &mt MINUS H     &mt N4 J    &mt N5 K      &mt N6 L    &mt SQT SEMI
   &mt LC(Z) Z      &mt LC(X) X  &mt LC(C) C  &mt LC(V) V  &mt END B          &mt GRAVE N     &mt N1 M    &mt N2 COMMA  &mt N3 DOT  &mt BSLH FSLH
-  &mt ENTER SPACE  &kp LWIN     &kp LALT     &kp LSHIFT   &kp LCTRL          &mt K_CALC TAB  &lt 1 BSPC  &lt 2 N0      &lt 3 DEL   &mt ENTER SPACE
+  &mt ENTER SPACE  &kp LWIN     &kp LALT     &kp LSHIFT   &kp LCTRL          &mt K_CALC TAB  &lt 1 BSPC  &lt 2 N0      &lt 3 DEL
             >;
         };
 
@@ -67,13 +67,13 @@
             // | 1  |    2   |  3     |  4  |  5  |  6  |  7  |  8  |  9  |  0  |
             // |TAB | BT_PRV | BT_NXT | VOL-| VOL+|  <  |  v  |  ∧  |  >  |  '  |
             // |Lsft| BT_SEL0|  MB5   | MUTE|     | HOME| END | PGUP| PGDN| Rsft|
-            // |    |        | LCTL   | LMOD| LALT| Num |     | BL-reset |    |    |
+            //      |        | LCTL   | LMOD| LALT| Num |     | BL-reset |    |
 
             bindings = <
   &kp ESC    &mt C_MUTE C_PP  &kp UP_ARROW   &mt C_FAST_FORWARD C_REWIND  &mt C_BRI_INC C_VOL_UP    &mt RBRC LBRC  &mt SQT N7     &mt N8 GRAVE  &mt PRINTSCREEN N9  &mt MINUS PLUS
   &kp PG_UP  &kp LEFT         &kp DOWN       &kp RIGHT                    &mt C_BRI_DEC C_VOL_DN    &mt RBKT LBKT  &mt PERIOD N4  &mt COMMA N5  &mt BSLH N6         &mt SLASH KP_MULTIPLY
   &kp PG_DN  &kp LA(LEFT)     &kp LA(RIGHT)  &kp HOME                     &kp END                   &mt GT LT      &kp N1         &kp N2        &kp N3              &mt LS(KP_NUM) KP_EQUAL
-  &trans     &trans           &trans         &trans                       &trans                    &trans         &lt 0 BSPC     &lt 2 N0      &lt 3 DEL           &trans
+  &trans     &trans           &trans         &trans                       &trans                    &trans         &kp BSPC       &lt 2 N0      &lt 3 DEL
             >;
         };
 
@@ -82,13 +82,13 @@
             // |ESC |  F1 |  F2 |  F3 |  F4 | OUT_USB | OUT_BLE |        |  =  |  -   |
             // |CAPS|  F5 |  F6 |  F7 |  F8 |    [    |    ]    |        |  `  |  \   |
             // |LSFT|  F9 | F10 | F11 | F12 |         |         |        |     | RSFT |
-            //     |  |  | LCTL | LMOD| LALT | RESET  |         |   SYM  |    |    |
+            //      |  | LCTL | LMOD| LALT | RESET  |         |   SYM  |    |
 
             bindings = <
   &kp HOME    &kp F1  &kp F2   &kp F3   &kp F4     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
   &kp END     &kp F5  &kp F6   &kp F7   &kp F8     &bt BT_PRV    &bt BT_NXT    &none         &none         &none
   &kp INSERT  &kp F9  &kp F10  &kp F11  &kp F12    &bt BT_CLR    &out OUT_BLE  &out OUT_USB  &sys_reset    &bootloader
-  &trans      &trans  &trans   &trans   &trans     &trans        &to 0         &to 1         &to 3         &trans
+  &trans      &trans  &trans   &trans   &trans     &trans        &to 0         &to 1         &to 3
             >;
         };
 
@@ -97,8 +97,16 @@
   &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
   &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
   &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans
             >;
+        };
+
+        extra1 {
+            status = "reserved";
+        };
+
+        extra2 {
+            status = "reserved";
         };
     };
 };
