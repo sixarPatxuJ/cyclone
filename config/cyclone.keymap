@@ -19,6 +19,17 @@
 };
 
 / {
+    behaviors {
+        mt_qt: mod_tap_quick_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     macros {
         M_Undo: M_Undo {
             compatible = "zmk,behavior-macro";
@@ -61,7 +72,7 @@
   &mt ESC Q    &mt PG_UP W  &mt UP E     &mt PG_DN R  &mt LC(PLUS) T            &mt EQUAL Y  &mt N7 U         &mt N8 I      &mt N9 O         &mt PRINTSCREEN P
   &lt 1 A      &mt LEFT S   &mt DOWN D   &mt RIGHT F  &mt LC(MINUS) G           &mt MINUS H  &mt N4 J         &mt N5 K      &mt N6 L         &mt SEMI SQT
   &mt LC(Z) Z  &mt LC(X) X  &mt LC(C) C  &mt LG(V) V  &mt LC(LS(V)) B           &mt GRAVE N  &mt N1 M         &mt N2 COMMA  &mt N3 DOT       &mt BSLH FSLH
-  &lt 1 SPACE  &kp LWIN     &kp LALT     &kp LCTRL    &mt LC(BSPC) BACKSPACE    &kp RSHFT    &mt RC(DEL) DEL  &mt END N0    &mt LA(TAB) TAB  &lt 3 ENTER
+  &lt 1 SPACE  &kp LWIN     &kp LALT     &kp LCTRL    &mt_qt LC(BSPC) BACKSPACE    &kp RSHFT    &mt_qt RC(DEL) DEL  &mt END N0    &mt_qt LA(TAB) TAB  &lt 3 ENTER
             >;
         };
 
